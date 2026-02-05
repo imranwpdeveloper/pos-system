@@ -1,0 +1,531 @@
+/* =====================================================
+   IMWP POS UNIFIED THEME
+   Clean Black + Blue + Red Professional UI
+===================================================== */
+
+:root {
+
+    /* ===== Core Colors ===== */
+    --primary: #111111;
+    --primary-soft: #1f1f1f;
+    --accent: #2563eb;
+    --accent-dark: #1e40af;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --warning: #f59e0b;
+
+    --bg-main: #f4f6f9;
+    --card-bg: #ffffff;
+    --border: #e5e7eb;
+
+    --text-dark: #111111;
+    --text-muted: #6b7280;
+}
+
+/* =======================
+   GLOBAL
+======================= */
+
+body {
+    background: var(--bg-main);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+h5, h6 {
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+/* =======================
+   CARDS
+======================= */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card-bg);
+}
+
+.shadow-sm {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+}
+
+/* =======================
+   CARD HEADER
+======================= */
+
+.card-header {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    border-bottom: none;
+}
+
+/* =======================
+   ACCORDION
+======================= */
+
+.accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.accordion-button {
+    background: #2b2b2b;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.accordion-button:not(.collapsed) {
+    background: #111111;
+    color: #fff;
+}
+
+/* =======================
+   FORMS
+======================= */
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+}
+
+/* =======================
+   BUTTON SYSTEM
+======================= */
+
+.btn {
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 6px 12px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+.btn-dark {
+    background: var(--primary);
+    border: none;
+}
+
+.btn-dark:hover {
+    background: var(--primary-soft);
+}
+
+.btn-danger {
+    background: var(--danger);
+    border: none;
+}
+
+.btn-success {
+    background: var(--success);
+    border: none;
+}
+
+.btn-secondary {
+    background: #6b7280;
+    border: none;
+}
+
+/* =======================
+   TABLE
+======================= */
+
+.table {
+    font-size: 13px;
+}
+
+.table thead {
+    background: #111111;
+    color: #ffffff;
+}
+
+.table thead th {
+    border: none;
+}
+
+.table tbody tr:hover {
+    background: #f3f4f6;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+/* =======================
+   BADGES
+======================= */
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+/* =======================
+   STATUS COLORS
+======================= */
+
+.status-active {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* =======================
+   FILTER CARD
+======================= */
+
+.filter-card {
+    border-left: 4px solid var(--accent);
+}
+
+/* =======================
+   PAGINATION
+======================= */
+
+.pagination .page-link {
+    color: var(--primary);
+}
+
+.pagination .active .page-link {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+/* =========================
+   PRODUCT LIST ACTION FIX
+========================= */
+
+.action-cell {
+    white-space: nowrap;
+    width: 1%;
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.action-group .btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+/* Table improvement */
+.table {
+    vertical-align: middle;
+}
+
+.table td,
+.table th {
+    white-space: nowrap;
+}
+
+.table tbody tr:hover {
+    background: #f3f4f6;
+}
+/* =========================
+   PRODUCT LIST ACTION FIX
+========================= */
+
+.action-cell {
+    white-space: nowrap;
+    width: 220px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+}
+
+.action-buttons .btn {
+    min-width: 65px;
+}
+
+/* Prevent table breaking layout */
+.table td {
+    vertical-align: middle;
+}
+/* ==============================
+   PRODUCT LIST HEADER TOOLS
+============================== */
+
+.product-card .card-header {
+    padding: 14px 20px;
+}
+
+.product-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.import-input {
+    max-width: 180px;
+    font-size: 13px;
+    padding: 4px 8px;
+}
+
+/* Make table full width clean */
+.product-card .card-body {
+    padding: 0;
+}
+
+.product-card table {
+    margin-bottom: 0;
+}
+
+/* Responsive improvement */
+@media (max-width: 768px) {
+    .product-tools {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .import-input {
+        max-width: 100%;
+    }
+}
+/* ===============================
+   PRODUCT HEADER ACTION BAR
+================================ */
+
+.product-actions {
+    flex-wrap: wrap;
+}
+/* =============================
+   IMPORT / EXPORT BUTTONS
+============================= */
+
+.btn-export {
+    background: #111827;
+    color: #fff;
+    border: none;
+}
+
+.btn-export:hover {
+    background: #000;
+    color: #fff;
+}
+
+.btn-import {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+}
+
+.btn-import:hover {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.import-input {
+    max-width: 180px;
+}
+
+.import-form {
+    margin-bottom: 0;
+}
+/* ============================= */
+/* IMPORT EXPORT BAR */
+/* ============================= */
+
+.import-export-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #111; /* dark section */
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Blue Button */
+.btn-blue {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+}
+
+.btn-blue:hover {
+    background: #0b5ed7;
+    color: #fff;
+}
+
+/* Import form layout */
+.import-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Hide default file input */
+.file-label input[type="file"] {
+    display: none;
+}
+
+/* Custom file button */
+.file-label {
+    background: #1c1c1c;
+    color: #ccc;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #333;
+    transition: 0.2s ease;
+    margin-bottom: 0;
+}
+
+.file-label:hover {
+    background: #222;
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+.file-text {
+    font-size: 13px;
+}
+/* ===== PRODUCT TOOLS BAR ===== */
+.product-tools-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    background: #111;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+.tool-btn {
+    font-weight: 500;
+}
+
+/* ===== IMPORT FORM ===== */
+.import-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.import-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1c1c1c;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 13px;
+    border: 1px solid #333;
+}
+
+.import-label input[type="file"] {
+    display: none;
+}
+
+.import-label:hover {
+    background: #2a2a2a;
+}
+/* Import Upload Style */
+.custom-upload {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    background: #1e40af;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.custom-upload input[type=file]{
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+/* Import File UI */
+.import-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.import-label {
+    position: relative;
+    cursor: pointer;
+    background: #f8f9fa;
+    border: 1px dashed #ccc;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.import-label:hover {
+    background: #e9ecef;
+}
+
+.import-label input[type="file"] {
+    display: none;
+}
+.import-form input[type=file]{
+    border:1px solid #ddd;
+    padding:5px;
+    border-radius:4px;
+}
+
+.import-form button{
+    margin-left:5px;
+}
+.upload-box{
+position:relative;
+overflow:hidden;
+display:inline-block;
+background:#f1f3f5;
+padding:6px 12px;
+border-radius:4px;
+cursor:pointer;
+font-size:13px;
+}
+
+.upload-box input[type=file]{
+position:absolute;
+left:0;
+top:0;
+opacity:0;
+cursor:pointer;
+}
