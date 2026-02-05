@@ -305,4 +305,17 @@ include "includes/header.php";
 </div>
 
 <?php include "sections/product_popup.php"; ?>
+<script>
+function generateBarcode(fieldId = 'barcode') {
+    const timestamp = Date.now().toString();
+    const randomDigit = Math.floor(Math.random() * 10);
+    const barcode = timestamp.slice(-11) + randomDigit;
+
+    const field = document.getElementById(fieldId);
+    if (field) {
+        field.value = barcode;
+    }
+}
+</script>
+
 <?php include "includes/footer.php"; ?>

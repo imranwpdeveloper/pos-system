@@ -196,15 +196,20 @@ class="form-control" min="1">
 <thead>
 <tr>
 <th>ID</th>
+<th>Barcode</th>
 <th>Name</th>
 <th>Category</th>
+<th>Subcategory</th>
 <th>Brand</th>
 <th>Stock</th>
+<th>Purchase</th>
 <th>Sale</th>
 <th>Status</th>
-<th width="200">Action</th>
+<th width="220">Action</th>
 </tr>
 </thead>
+
+
 <tbody>
 
 <?php if($result->num_rows > 0): ?>
@@ -212,11 +217,15 @@ class="form-control" min="1">
 
 <tr>
 <td><?= $p['id'] ?></td>
+<td><?= htmlspecialchars($p['barcode']) ?></td>
 <td><?= htmlspecialchars($p['name']) ?></td>
 <td><?= $p['category'] ?></td>
+<td><?= $p['subcategory'] ?></td>
 <td><?= $p['brand'] ?></td>
 <td><?= $p['stock'] ?></td>
+<td><?= $p['purchase_price'] ?></td>
 <td><?= $p['sale_price'] ?></td>
+
 
 <td>
 <span class="badge <?= $p['status']=='active'?'bg-success':'bg-secondary' ?>">
@@ -250,10 +259,10 @@ class="btn btn-sm btn-danger"
 onclick="return confirm('Delete this product?')">
 Delete
 </a>
-<a href="print_barcode.php?id=<?= $p['id'] ?>"
+<a href="sections/print_barcode.php?id=<?= $p['id'] ?>"
    target="_blank"
    class="btn btn-sm btn-dark">
-   Print
+   🖨 Label
 </a>
 
 </div>
@@ -265,7 +274,7 @@ Delete
 <?php else: ?>
 
 <tr>
-<td colspan="8" class="text-center text-muted py-4">
+<td colspan="11" class="text-center text-muted py-4">
 No products found
 </td>
 </tr>

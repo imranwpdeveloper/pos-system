@@ -42,8 +42,8 @@ if(isset($_POST['add_product'])){
            <div class="col-md-4">
 <label>Barcode <span class="text-danger">*</span></label>
 <div class="input-group">
-    <input type="text" name="edit_barcode" id="edit_barcode" class="form-control" required>
-    <button type="button" class="btn btn-dark" onclick="generateBarcode('edit_barcode')">
+	<input type="text" name="barcode" id="barcode" class="form-control" required>
+    <button type="button" class="btn btn-dark" onclick="generateBarcode('barcode')">
         Generate
     </button>
 </div>
