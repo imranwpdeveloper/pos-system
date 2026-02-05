@@ -2,7 +2,7 @@
 <div class="modal-dialog modal-lg">
 <div class="modal-content">
 
-<form method="POST">
+<form method="POST" action="products.php">
 
 <div class="modal-header">
 <h5>Edit Product</h5>

@@ -1,5 +1,58 @@
 <?php
 require_once __DIR__ . '/config/db.php';
+/* =========================
+   UPDATE PRODUCT
+========================= */
+if(isset($_POST['update_product'])){
+
+    $stmt = $imwp_conn->prepare("
+        UPDATE imwp_products SET
+        name=?,
+        barcode=?,
+        category_id=?,
+        subcategory_id=?,
+        brand_id=?,
+        stock=?,
+        main_unit=?,
+        sub_unit=?,
+        sub_unit_size=?,
+        purchase_price=?,
+        sale_price=?,
+        alert_level=?,
+        status=?
+        WHERE id=?
+    ");
+
+    $stmt->bind_param(
+        "ssiiisssdddssi",
+        $_POST['edit_name'],
+        $_POST['edit_barcode'],
+        $_POST['edit_category'],
+        $_POST['edit_subcategory'],
+        $_POST['edit_brand'],
+        $_POST['edit_stock'],
+        $_POST['edit_main_unit'],
+        $_POST['edit_sub_unit'],
+        $_POST['edit_sub_unit_size'],
+        $_POST['edit_purchase_price'],
+        $_POST['edit_sale_price'],
+        $_POST['edit_alert_level'],
+        $_POST['edit_status'],
+        $_POST['edit_id']
+    );
+
+    if($stmt->execute()){
+        setFlash("Product updated successfully");
+    } else {
+        setFlash("Update failed: ".$stmt->error,"danger");
+    }
+
+    $stmt->close();
+
+    header("Location: products.php#list");
+    exit;
+}
+
 require_once "includes/helpers.php";
 require_once "lib/fpdf/fpdf.php";
 
