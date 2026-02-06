@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/config/company.php';
+
 /* =========================
    UPDATE PRODUCT
 ========================= */
@@ -48,7 +50,6 @@ if(isset($_POST['update_product'])){
     }
 
     $stmt->close();
-
     header("Location: products.php#list");
     exit;
 }
@@ -117,7 +118,7 @@ ORDER BY p.id DESC
 ";
 
 /* =========================
-   CSV EXPORT
+   CSV EXPORT (UNCHANGED)
 ========================= */
 if(isset($_GET['export']) && $_GET['export']=="csv"){
 
@@ -137,15 +138,52 @@ if(isset($_GET['export']) && $_GET['export']=="csv"){
 }
 
 /* =========================
-   PDF EXPORT
+   PDF EXPORT (IMPROVED HEADER)
 ========================= */
 if(isset($_GET['export']) && $_GET['export']=="pdf"){
 
-    $pdf = new FPDF('L','mm','A4');
+    ob_clean();
+
+    class ProductPDF extends FPDF {
+
+        function Header() {
+
+            global $company;
+
+            // Centered Logo
+            if(!empty($company['logo']) && file_exists($company['logo'])){
+                $this->Image($company['logo'], 130, 8, 25);
+                $this->Ln(15);
+            } else {
+                $this->Ln(10);
+            }
+
+            // Company Name
+            $this->SetFont('Arial','B',14);
+            $this->Cell(0,6,$company['name'],0,1,'C');
+
+            // Address
+            $this->SetFont('Arial','',9);
+            $this->Cell(0,5,$company['address'],0,1,'C');
+
+            // Contact
+            $this->Cell(0,5,"Phone: ".$company['phone']." | ".$company['website'],0,1,'C');
+
+            $this->Ln(3);
+
+            // Report Title
+            $this->SetFont('Arial','B',12);
+            $this->Cell(0,7,'Product List Report',0,1,'C');
+
+            $this->SetFont('Arial','',8);
+            $this->Cell(0,5,'Generated on: '.date("d-m-Y h:i A"),0,1,'C');
+
+            $this->Ln(6);
+        }
+    }
+
+    $pdf = new ProductPDF('L','mm','A4');
     $pdf->AddPage();
-    $pdf->SetFont('Arial','B',14);
-    $pdf->Cell(0,10,'Product List Report',0,1,'C');
-    $pdf->Ln(5);
 
     $pdf->SetFont('Arial','B',8);
     $columnWidth = 270 / count($exportColumns);
@@ -170,7 +208,7 @@ if(isset($_GET['export']) && $_GET['export']=="pdf"){
 }
 
 /* =========================
-   PRINT VIEW
+   PRINT VIEW (IMPROVED HEADER)
 ========================= */
 if(isset($_GET['print']) && $_GET['print']=="products"){
 ?>
@@ -179,14 +217,37 @@ if(isset($_GET['print']) && $_GET['print']=="products"){
 <title>Print Products</title>
 <style>
 body { font-family: Arial; font-size:12px; }
-table { width:100%; border-collapse: collapse; }
+table { width:100%; border-collapse: collapse; margin-top:10px; }
 th, td { border:1px solid #000; padding:4px; }
 th { background:#eee; }
+.print-header { text-align:center; margin-bottom:15px; }
+.print-header img { margin-bottom:5px; }
 </style>
 </head>
 <body onload="window.print()">
 
-<h2 style="text-align:center;">Product List Report</h2>
+<div class="print-header">
+
+<?php if(!empty($company['logo']) && file_exists($company['logo'])): ?>
+    <img src="<?= $company['logo'] ?>" height="60"><br>
+<?php endif; ?>
+
+<strong style="font-size:18px;">
+    <?= $company['name'] ?>
+</strong><br>
+
+<?= $company['address'] ?><br>
+Phone: <?= $company['phone'] ?> |
+<?= $company['website'] ?><br>
+
+<small>
+    Generated on: <?= date("d-m-Y h:i A") ?>
+</small>
+
+<hr style="margin:8px 0;">
+<strong>Product List Report</strong>
+
+</div>
 
 <table>
 <tr>
@@ -214,7 +275,7 @@ exit;
 }
 
 /* =========================
-   IMPORT PRODUCTS
+   IMPORT PRODUCTS (UNCHANGED)
 ========================= */
 if(isset($_POST['import_products'])){
 
@@ -339,13 +400,28 @@ include "includes/header.php";
 
 <div class="d-flex gap-2">
 
-<a href="products.php?export=csv" class="btn btn-success btn-sm">CSV</a>
-<a href="products.php?export=pdf" class="btn btn-danger btn-sm">PDF</a>
-<a href="products.php?print=products" target="_blank" class="btn btn-dark btn-sm">Print</a>
+<a href="products.php?export=csv" class="btn btn-success btn-sm">
+    <i class="bi bi-file-earmark-spreadsheet"></i> CSV Export
+</a>
+
+<a href="products.php?export=pdf" class="btn btn-danger btn-sm">
+    <i class="bi bi-file-earmark-pdf"></i> PDF Export
+</a>
+
+<a href="products.php?print=products" target="_blank" class="btn btn-dark btn-sm">
+    <i class="bi bi-printer"></i>
+</a>
 
 <form method="POST" enctype="multipart/form-data" class="d-flex gap-2">
-<input type="file" name="import_file" required>
-<button name="import_products" class="btn btn-primary btn-sm">Import</button>
+<div class="d-flex gap-2 align-items-center">
+
+<input type="file" name="import_file" class="form-control form-control-sm" required>
+
+<button name="import_products" class="btn btn-primary btn-sm">
+<i class="bi bi-upload"></i>
+</button>
+
+</div>
 </form>
 
 </div>
@@ -359,7 +435,7 @@ include "includes/header.php";
 
 <?php include "sections/product_popup.php"; ?>
 <script>
-function generateBarcode(fieldId = 'barcode') {
+window.generateBarcode = function(fieldId = 'barcode') {
     const timestamp = Date.now().toString();
     const randomDigit = Math.floor(Math.random() * 10);
     const barcode = timestamp.slice(-11) + randomDigit;
@@ -368,7 +444,38 @@ function generateBarcode(fieldId = 'barcode') {
     if (field) {
         field.value = barcode;
     }
+};
+</script>
+<!-- LABEL PREVIEW MODAL -->
+<div class="modal fade" id="labelModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h6 class="modal-title">Label Preview</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" id="labelPreviewContent">
+        Loading...
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function openLabelPreview(id){
+    fetch('sections/label_preview.php?id=' + id)
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById('labelPreviewContent').innerHTML = data;
+        new bootstrap.Modal(document.getElementById('labelModal')).show();
+    });
+}
+
+function printLabel(id){
+    window.open('sections/print_barcode.php?id=' + id, '_blank');
 }
 </script>
-
 <?php include "includes/footer.php"; ?>

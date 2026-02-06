@@ -245,25 +245,33 @@ data-sale="<?= $p['sale_price'] ?>"
 data-status="<?= $p['status'] ?>"
 data-bs-toggle="modal"
 data-bs-target="#editModal">
-Edit
+    <i class="bi bi-pencil-square"></i>
 </button>
 
 
 <a href="products.php?toggle=<?= $p['id'] ?>"
-class="btn btn-sm <?= $p['status']=='active'?'btn-dark':'btn-secondary' ?>">
-ON/OFF
+   class="btn btn-sm <?= $p['status']=='active'?'btn-dark':'btn-secondary' ?>">
+    <?php if($p['status']=='active'): ?>
+        <i class="bi bi-eye-fill"></i>
+    <?php else: ?>
+        <i class="bi bi-eye-slash-fill"></i>
+    <?php endif; ?>
 </a>
 
 <a href="products.php?delete=<?= $p['id'] ?>"
-class="btn btn-sm btn-danger"
-onclick="return confirm('Delete this product?')">
-Delete
+   class="btn btn-sm btn-danger"
+   onclick="return confirm('Delete this product?')"
+   title="Delete Product">
+
+    <i class="bi bi-trash"></i>
+
 </a>
-<a href="sections/print_barcode.php?id=<?= $p['id'] ?>"
-   target="_blank"
-   class="btn btn-sm btn-dark">
-   🖨 Label
-</a>
+<button onclick="openLabelPreview(<?= $p['id'] ?>)"
+        class="btn btn-sm btn-dark"
+        title="Print Label">
+    <i class="bi bi-printer"></i>
+</button>
+
 
 </div>
 </td>

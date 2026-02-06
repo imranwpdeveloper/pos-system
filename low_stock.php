@@ -3,6 +3,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 require_once "config/db.php";
+require_once "config/report_header.php";
 
 /* =====================================================
    EXPORT LOW STOCK CSV
@@ -17,10 +18,8 @@ if (isset($_GET['export']) && $_GET['export'] == "csv") {
 
     $output = fopen('php://output', 'w');
 
-    // Report Heading
-    fputcsv($output, ['LOW STOCK REPORT']);
-    fputcsv($output, ['Generated on: ' . date("d-m-Y H:i:s")]);
-    fputcsv($output, []); // empty line
+    // Global CSV header
+    csvReportHeader($output, "Low Stock Report");
 
     // Table Headers
     fputcsv($output, [
@@ -68,7 +67,6 @@ if (isset($_GET['export']) && $_GET['export'] == "csv") {
     exit;
 }
 
-
 /* =====================================================
    EXPORT LOW STOCK PDF
 ===================================================== */
@@ -78,11 +76,7 @@ if (isset($_GET['export']) && $_GET['export'] == "pdf") {
 
     class PDF extends FPDF {
         function Header() {
-            $this->SetFont('Arial','B',16);
-            $this->Cell(0,10,'Low Stock Report',0,1,'C');
-            $this->SetFont('Arial','',10);
-            $this->Cell(0,6,'Generated on: '.date("d-m-Y H:i:s"),0,1,'C');
-            $this->Ln(5);
+            pdfReportHeader($this, "Low Stock Report");
         }
     }
 
@@ -137,7 +131,6 @@ if (isset($_GET['export']) && $_GET['export'] == "pdf") {
     exit;
 }
 
-
 /* =====================================================
    NORMAL PAGE VIEW
 ===================================================== */
@@ -145,7 +138,11 @@ include "includes/header.php";
 ?>
 
 <div class="container-fluid app-wrapper py-4">
+
+    <?php htmlReportHeader("Low Stock Report"); ?>
+
     <?php include "sections/low_stock.php"; ?>
+
 </div>
 
 <?php include "includes/footer.php"; ?>

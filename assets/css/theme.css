@@ -529,3 +529,121 @@ top:0;
 opacity:0;
 cursor:pointer;
 }
+
+
+/* ===============================
+   LABEL 50mm x 25mm
+================================= */
+
+/* BARCODE FONT GLOBAL */
+@font-face {
+    font-family: 'Barcode39';
+    src: url('/pos-system/assets/fonts/code39.otf') format('opentype');
+}
+/* =========================
+   GLOBAL LABEL STRUCTURE
+========================= */
+
+.label{
+    width:50mm;
+    height:25mm;
+    padding:2mm 3mm;
+    box-sizing:border-box;
+}
+
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:8pt;
+    font-weight:bold;
+}
+
+.product-name{
+    font-size:8pt;
+    text-align:center;
+    font-weight:bold;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.barcode{
+    font-family:'Barcode39';
+    font-size:10px;
+    text-align:center;
+    letter-spacing:3px;
+}
+
+
+/* =========================
+   SCREEN (Preview Modal)
+========================= */
+
+@media screen {
+    .product-name{
+        margin-top:0;
+    }
+
+    .barcode{
+        margin-top:4mm;
+    }
+}
+
+
+/* =========================
+   PRINT ONLY
+========================= */
+
+@media print {
+
+    @page {
+        size: 50mm 25mm;
+        margin: 0;
+    }
+
+    html, body{
+        width:50mm;
+        height:25mm;
+        margin:0;
+        padding:0;
+        overflow:hidden;
+    }
+
+    .product-name{
+        margin-top:2mm;
+    }
+
+    .barcode{
+        margin-top:2mm;
+    }
+
+}
+
+/* Hide print header on screen */
+.print-report-header {
+    display: none;
+}
+
+/* Print styling */
+@media print {
+
+    body {
+        margin: 0;
+    }
+
+    .app-wrapper,
+    .navbar,
+    .sidebar,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+
+    .print-report-header {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
